@@ -1,0 +1,539 @@
+/* ==============================
+   ROOT VARIABLES
+============================== */
+:root {
+  --bg: #5e6b6c;
+  --text: #111;
+  --card: #8dbebd;
+  --accent: #75a9f6;
+}
+
+/* ==============================
+   RESET
+============================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==============================
+   BASE
+============================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ==============================
+   HEADER
+============================== */
+header {
+  background: #9593ac;
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  backdrop-filter: blur(10px);
+}
+
+
+
+.theme-toggle {
+  order: 2;
+  margin: 0 auto;
+  width: 50px;
+  height: 26px;
+  background: #ccc;
+  border-radius: 999px;
+  border: 1px solid #aaa;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-controls, nav {
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.toggle-circle {
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s ease;
+}
+
+body.dark .theme-toggle {
+  background: #0fe0ef;
+}
+
+body.dark .toggle-circle {
+  transform: translateX(24px);
+}
+
+.logo {
+  order: 1;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+.logo img {
+  height: 180px;
+  width: auto;
+  display: block;
+
+}
+
+/* NAV CONTROLS */
+.nav-controls {
+  display: flex;
+  gap: 16px;
+}
+
+.theme-toggle {
+  order: 2;
+  margin: 0 auto;
+  border: 2px solid #000;
+}
+
+
+.nav-controls button:not(.theme-toggle) {
+  background: transparent;
+}
+
+.nav-controls button:hover {
+  background: rgba(0,0,0,0.06);
+}
+
+/* HAMBURGER */
+.hamburger {
+  font-size: 1.8rem;
+  cursor: pointer;
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  color: #000;
+
+}
+
+/* NAV MENU */
+nav {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  flex-direction: row;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: 0.25s ease;
+}
+
+nav.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+nav a {
+  padding: 0 16px;
+  text-decoration: none;
+  color: #333;
+}
+
+nav a:hover {
+  background: #f2f4f8;
+}
+
+@media (max-width: 900px) {
+  nav {
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    background: white;
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+  }
+
+  nav.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Header layout: left, center, right */
+.header-left,
+.header-center,
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+/* Left: logo */
+.header-left {
+  justify-content: flex-start;
+}
+
+/* Center: dark mode toggle */
+.header-center {
+  flex: 1;               /* take up remaining space */
+  justify-content: center;
+}
+
+/* Right: nav and hamburger */
+.header-right {
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+/* Ensure logo image fits nicely */
+.header-left .logo img {
+  height: 160px;
+  width: auto;
+  display: block;
+}
+
+/* Make sure nav links display correctly */
+nav {
+  display: flex;
+  gap: 16px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  padding: 0 8px;
+}
+
+nav a:hover {
+  background: #f2f4f8;
+  border-radius: 6px;
+}
+
+/* Responsive menu for mobile */
+@media (max-width: 900px) {
+  nav {
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    right: 0;
+    width: 200px;
+    background: white;
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+  }
+
+  nav.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ==============================
+   HERO
+============================== */
+.hero {
+  position: relative;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: url("pexels-frank-cone-140140-2495173.jpg") 20% center / cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  max-width: 700px;
+}
+
+.hero-sub {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* ==============================
+   BUTTON
+============================== */
+.primary-btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 28px;
+  background: #111;
+  color: white;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ==============================
+   GRID / CARDS
+============================== */
+.grid {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 1fr;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #eee;
+  transition: 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card-content p {
+  color: #666;
+}
+
+/* ==============================
+   SERVICES (CLEANED)
+============================== */
+.services {
+  max-width: 1100px;
+  margin: 80px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.services-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.service-card {
+  position: relative;
+  padding: 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  color: white;
+  background-size: 110%;
+  background-position: center;
+  transition: 0.4s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  background-position: center 40%;
+}
+
+/* overlay */
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(0,0,0,0.75),
+    rgba(0,0,0,0.3)
+  );
+}
+
+.service-card h3,
+.service-card p {
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+/* backgrounds */
+.research {
+  background: url("pexels-suzyhazelwood-1762973.jpg") center / cover no-repeat;
+}
+
+.design {
+  background: url("pexels-eva-bronzini-7630008.jpg") center / cover no-repeat;
+}
+
+.prototype {
+  background: url("pexels-robert-clark-504241532-20793030.jpg") center / cover no-repeat;
+}
+
+/* ==============================
+   CONTACT
+============================== */
+.contact {
+  max-width: 700px;
+  margin: auto;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+footer {
+  background: #1f1f1f;
+  color: white;
+  text-align: center;
+  padding: 40px;
+}
+
+/* ==============================
+   DARK MODE
+============================== */
+body.dark {
+  --bg: #0f1115;
+  --text: #eaeaea;
+  --card: #1a1d24;
+}
+
+body.dark header,
+body.dark nav {
+  background: #14161c;
+}
+
+body.dark nav a {
+  color: #eaeaea;
+}
+
+body.dark .card-content p {
+  color: #bbb;
+}
+
+body.dark .service-card p {
+  color: #bbb;
+}
+/* TOGGLE SWITCH */
+.theme-toggle {
+  width: 50px;
+  height: 26px;
+  background: #ccc;
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle-circle {
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s ease;
+}
+
+/* DARK MODE ACTIVE STATE */
+body.dark .theme-toggle {
+  background: #99e5eb;
+}
+
+body.dark .toggle-circle {
+  transform: translateX(24px);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .hamburger {
+    display: none;
+  }
+
+  nav {
+    position: static;
+    flex-direction: row;
+    opacity: 1;
+    transform: none;
+    gap: 32px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero {
+    height: 420px;
+  }
+}
+

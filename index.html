@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UX/UI Designer | Freelance</title>
+  <link rel="stylesheet" href="styles.css">
+
+ 
+</head>
+<body>
+
+  <!-- HEADER -->
+ <header>
+  <div class="header-left">
+    <div class="logo">
+      <img src="ChatGPT Image Mar 18, 2026, 05_07_28 PM.png" alt="Logo">
+    </div>
+  </div>
+
+  <div class="header-center">
+    <button class="theme-toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
+      <span class="toggle-circle"></span>
+    </button>
+  </div>
+
+  <div class="header-right">
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+    <nav id="menu">
+      <a href="#">Home</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+  <!-- HERO -->
+  <section class="hero reveal">
+  <div class="hero-content">
+    <h1>Helping  turn complex ideas into simple, intuitive products</h1>
+    <p class="hero-sub">
+      Research-driven product design 
+</p>
+    <a href="#contact" class="primary-btn">Let's work together</a>
+  </div>
+</section>
+
+<!-- HOW I HELP STARTUPS -->
+<section class="services reveal">
+  <div class="services-grid">
+    <div class="service-card reveal research">
+      <h3>Research</h3>
+      <p>Understand users, pain points, and market opportunities through user research and testing.</p>
+    </div>
+    <div class="service-card reveal design">
+      <h3>Design</h3>
+      <p>Create intuitive, simple interfaces that turn complex ideas into delightful products.</p>
+    </div>
+    <div class="service-card reveal prototype">
+      <h3>Prototype & Test</h3>
+      <p>Rapidly build prototypes and validate design decisions before development.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- MAIN -->
+  <main id="work" class="reveal">
+    <h2 class="section-title">Selected Work</h2>
+
+    <div class="grid">
+      <a href="case-study.html" class="card reveal">
+        <img src="https://via.placeholder.com/600x400" alt="Project preview">
+        <div class="card-content">
+          <h3>Mobile App Redesign</h3>
+          <p>Redesigned onboarding to reduce friction and improve first-time user activation.</p>
+    </div>
+    </a>
+
+      <a href="case-study.html" class="card reveal">
+  <img src="https://via.placeholder.com/600x400" alt="Project preview">
+  <div class="card-content">
+    <h3>SaaS Dashboard</h3>
+    <p>Designed a scalable dashboard to help teams monitor KPIs and make faster decisions.</p>
+  </div>
+  </a>
+
+      <a href="case-study.html" class="card reveal">
+
+        <img src="https://via.placeholder.com/600x400" alt="Project preview">
+        <div class="card-content">
+          <h3>Marketing Website</h3>
+          <p>Built a conversion-focused website to guide users from landing to signup.</p>
+        </div>
+        </a>
+  </main>
+  <section id="contact" class="contact">
+    <h2 class="section-title">Let's Work Together</h2>
+    <form class="contact-form">
+       <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <textarea placeholder="Tell me about your project"></textarea>
+    <button type="submit" class="primary-btn">Send Message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">YOUR LOGO</div>
+    <p>Have a project in mind?</p>
+    <a href="#contact" class="primary-btn">Get in touch</a>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("active");
+    }
+function toggleDarkMode() {
+  document.body.classList.toggle("dark");
+
+   if (document.body.classList.contains("dark")) {
+    localStorage.setItem("theme", "dark");
+  } else {
+    localStorage.setItem("theme", "light");
+  }
+}
+  const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+  document.body.classList.add("dark");
+}
+if (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+  document.body.classList.add("dark");
+}
+const reveals = document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+  reveals.forEach((el) => {
+    const windowHeight = window.innerHeight;
+    const elementTop = el.getBoundingClientRect().top;
+
+    if (elementTop < windowHeight - 100) {
+      el.classList.add("visible");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+
+window.addEventListener("scroll", () => {
+  document.querySelectorAll(".service-card").forEach((card) => {
+    const rect = card.getBoundingClientRect();
+    const offset = rect.top * 0.1;
+    card.style.backgroundPosition = `center ${offset}px`;
+  });
+});
+
+</script>
+
+</body>
+</html>
